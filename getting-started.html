@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Getting started · StaleGuard</title>
+    <meta
+      name="description"
+      content="Admin and user getting started guide for StaleGuard, the Confluence app that finds stale pages and nudges owners."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="36" height="36" alt="" />
+          <span>
+            StaleGuard
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="getting-started.html" aria-current="page">Getting started</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#settings">Staleness and trivial edits</a></li>
+            <li><a href="#filters">Filtering and rescanning</a></li>
+            <li><a href="#nudging">Manual and bulk nudging</a></li>
+            <li><a href="#autonudge">Scheduled Auto-Nudges</a></li>
+            <li><a href="#ai">AI Check</a></li>
+            <li><a href="#audit">Owners, audit, and CSV</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#support">Support</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>StaleGuard Getting Started Guide</h1>
+          <p>
+            <strong>StaleGuard – AI-Ready Docs &amp; Stale Page Cleanup for Confluence</strong> · by Wolff Labs
+          </p>
+          <p>
+            StaleGuard helps Confluence teams find stale pages, see how AI-ready their documentation is, and politely
+            remind page owners to review outdated content, all inside Confluence.
+          </p>
+
+          <h2 id="installation">1. Installation</h2>
+          <ol>
+            <li>In Confluence, go to <strong>Apps → Explore more apps</strong> (or visit the Atlassian Marketplace) and search for <strong>StaleGuard</strong>.</li>
+            <li>Click <strong>Try it free</strong> or <strong>Get it now</strong> and approve the requested permissions.</li>
+            <li>After installation, open <strong>Apps → StaleGuard</strong> in the Confluence navigation.</li>
+          </ol>
+          <p>StaleGuard is free for sites with up to 10 users and $0.75 per user per month for sites with 11 or more users.</p>
+
+          <h2 id="dashboard">2. The dashboard</h2>
+          <p>The dashboard shows:</p>
+          <ul>
+            <li><strong>AI Readiness Score</strong> and KPI cards for total active, fresh, stale, and archived pages</li>
+            <li><strong>Space health</strong> with per-space page counts and AI readiness</li>
+            <li>A sortable <strong>page table</strong> with page title, days since update, labels, status (Fresh, Stale, Archived), badges (Trivial edit, Snoozed, Nudged), and actions</li>
+          </ul>
+          <p>StaleGuard follows your Confluence <strong>light or dark mode</strong> automatically.</p>
+
+          <h2 id="settings">3. Configuring staleness and trivial edits</h2>
+          <p>Open <strong>Settings</strong> from the dashboard.</p>
+          <h3>Staleness thresholds</h3>
+          <ul>
+            <li><strong>Global threshold (days):</strong> default <strong>90</strong>. A page not substantively updated within this period is marked stale. Allowed range: 1 to 3,650 days.</li>
+            <li><strong>Per-space overrides:</strong> set a different threshold for individual spaces, for example a shorter window for fast-changing runbooks.</li>
+          </ul>
+          <h3>Trivial edits</h3>
+          <p>
+            Small edits such as fixing a typo or adding whitespace should not make an outdated page look fresh.
+            StaleGuard marks the latest edit as a <strong>Trivial edit</strong> when fewer than
+            <strong>20 non-whitespace characters</strong> changed or the change is whitespace-only. When the trivial-edit
+            setting is enabled, trivial edits <strong>do not reset the staleness clock</strong>; StaleGuard looks back
+            to the last substantive edit.
+          </p>
+          <p>Click <strong>Save settings</strong> when done.</p>
+
+          <h2 id="filters">4. Filtering and rescanning</h2>
+          <ul>
+            <li><strong>Search</strong> by page title or space.</li>
+            <li>Filter by <strong>Status</strong>, <strong>Space</strong>, <strong>Owner</strong>, and <strong>Label</strong>.</li>
+            <li><strong>Exclude labels:</strong> enter comma-separated labels to hide matching pages.</li>
+            <li><strong>My Pages:</strong> show only pages you own. My Pages and single-space scans use targeted Confluence queries and can cover up to <strong>2,000 pages</strong>.</li>
+            <li><strong>Hide chips:</strong> quickly hide <strong>Archived</strong>, <strong>Snoozed</strong>, <strong>Nudged</strong>, or <strong>Trivial edit</strong> pages.</li>
+            <li><strong>Rescan</strong> to refresh the dashboard after content changes.</li>
+          </ul>
+
+          <h2 id="nudging">5. Manual and bulk nudging</h2>
+          <h3>Nudge Owner (single page)</h3>
+          <p>
+            From a stale page’s row, choose <strong>Nudge Owner</strong> to remind the owner to review the page. When
+            comment nudges are enabled in the nudge policy, the nudge is posted as a polite footer comment on the page.
+          </p>
+          <h3>Snooze</h3>
+          <p>Owners or reviewers can <strong>Snooze</strong> a page to defer it temporarily, within the site-wide snooze policy.</p>
+          <h3>Nudge Policy (Settings)</h3>
+          <ul>
+            <li><strong>Max snoozes per page:</strong> default 2</li>
+            <li><strong>Max snooze duration (days):</strong> default 14</li>
+            <li><strong>Excluded users:</strong> users who should never be nudged</li>
+            <li><strong>Comment nudges:</strong> enable or disable footer comments</li>
+          </ul>
+          <h3>Bulk Nudge</h3>
+          <ol>
+            <li>Apply filters (Space, Owner, Label, and others) to narrow the dashboard to the stale pages you want to address.</li>
+            <li>Click <strong>Bulk Nudge</strong>.</li>
+            <li>Review the <strong>confirmation modal</strong>, which shows the pages to nudge, the unique owners who will be notified, and pages that will be skipped with reasons (for example snoozed, in cooldown, excluded owner, or weekly cap reached).</li>
+            <li>Confirm to start. Nudges are processed in small batches with a progress bar; you can cancel while it runs.</li>
+            <li>Review the batch summary in <strong>Owners &amp; Audit</strong>.</li>
+          </ol>
+          <p>Bulk Nudge picks the <strong>stalest pages first</strong> and respects the per-page cooldown and the maximum nudges per owner per week.</p>
+
+          <h2 id="autonudge">6. Setting up Scheduled Auto-Nudges</h2>
+          <p>Scheduled Auto-Nudge is <strong>off by default</strong>. To enable it, open <strong>Settings</strong>:</p>
+          <ol>
+            <li>Turn on <strong>Enable Auto-Nudge</strong>.</li>
+            <li>Choose the <strong>Frequency</strong>: Weekly, Biweekly, or Monthly.</li>
+            <li>Set <strong>Max nudges per owner per week</strong> (default 3). The stalest pages are prioritized.</li>
+            <li>Set the <strong>Per-page cooldown</strong> in days (default 14). This is shared with Bulk Nudge so a page is not nudged twice in a short period.</li>
+            <li>Choose the <strong>Space scope</strong>: exclude personal spaces (default), include all spaces, or select specific spaces.</li>
+            <li>Click <strong>Preview Next Auto-Nudge</strong> (<strong>Dry Run</strong>) to see exactly which pages and owners would be nudged, plus skip counts, <strong>without posting any comments</strong>.</li>
+            <li>Save settings.</li>
+          </ol>
+          <p>
+            Each scheduled run records a summary in <strong>Owners &amp; Audit</strong>, including the time, number of
+            pages nudged, skipped counts, and any errors.
+          </p>
+
+          <h2 id="ai">7. AI Check</h2>
+          <p>
+            Click <strong>Analyze</strong> / <strong>AI Check</strong> on a page to assess how AI-ready and current its
+            content is. The check uses local heuristics that run inside Atlassian and lists the <strong>Reasons</strong>
+            behind the result. StaleGuard also includes a pluggable hook for Atlassian’s Forge LLM capability for future
+            expansion, without sending content outside Atlassian.
+          </p>
+
+          <h2 id="audit">8. Owners &amp; Audit and CSV export</h2>
+          <ul>
+            <li>Open the <strong>Owners &amp; Audit</strong> tab to see each owner’s active pages, stale percentage, nudges sent, and active snoozes. Click through an owner to review their pages.</li>
+            <li>Review the <strong>Audit log</strong> for a chronological record of nudges, snoozes, settings changes, and scheduled runs.</li>
+            <li>Click <strong>Export CSV</strong> to download the current (filtered) dashboard view as a CSV file for reporting.</li>
+          </ul>
+
+          <h2 id="permissions">9. Permissions StaleGuard requests</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Store app data</td>
+                  <td>Save settings, snooze and nudge state, and the audit log in Forge storage</td>
+                </tr>
+                <tr>
+                  <td>Read spaces and pages</td>
+                  <td>Scan content you can view and calculate staleness</td>
+                </tr>
+                <tr>
+                  <td>Read user display names</td>
+                  <td>Show owners and authors</td>
+                </tr>
+                <tr>
+                  <td>Search Confluence</td>
+                  <td>Find your pages with My Pages on large sites</td>
+                </tr>
+                <tr>
+                  <td>Write comments</td>
+                  <td>Post optional footer-comment nudges</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            StaleGuard runs inside Atlassian, declares no external connections, and stores its data in Atlassian Forge
+            storage. See <a href="security.html">Security &amp; Data Residency</a> and the
+            <a href="privacy.html">Privacy Policy</a>.
+          </p>
+
+          <h2 id="support">10. Support</h2>
+          <p>
+            Need help? Contact Wolff Labs:
+            <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a> or by email at <a href="mailto:support@wolfflabs.atlassian.net">support@wolfflabs.atlassian.net</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>StaleGuard · Wolff Labs · Atlassian and Confluence are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="getting-started.html">Getting started</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

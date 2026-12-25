@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy · StaleGuard</title>
+    <meta name="description" content="Privacy Policy for StaleGuard, a Confluence app built on Atlassian Forge by Wolff Labs." />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="36" height="36" alt="" />
+          <span>
+            StaleGuard
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="getting-started.html">Getting started</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#responsible">Who is responsible</a></li>
+            <li><a href="#accesses">Data accessed</a></li>
+            <li><a href="#stores">Data stored</a></li>
+            <li><a href="#sharing">Sharing and transfers</a></li>
+            <li><a href="#residency">Location and residency</a></li>
+            <li><a href="#retention">Retention and deletion</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#rights">Privacy rights</a></li>
+            <li><a href="#children">Children’s privacy</a></li>
+            <li><a href="#changes">Changes</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>StaleGuard Privacy Policy</h1>
+          <div class="meta">
+            <span><strong>Vendor:</strong> Gary Wolff, doing business as Wolff Labs</span>
+            <span><strong>Product:</strong> StaleGuard – AI-Ready Docs &amp; Stale Page Cleanup for Confluence</span>
+            <span><strong>Effective date:</strong> December 25, 2026</span>
+            <span><strong>Last updated:</strong> December 25, 2026</span>
+          </div>
+          <p>
+            This Privacy Policy explains how StaleGuard, a Confluence app built on Atlassian Forge by Wolff Labs,
+            handles data. It is written to be read alongside the
+            <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian Privacy Policy</a>
+            and the
+            <a href="https://www.atlassian.com/licensing/marketplace/termsofuse">Atlassian Marketplace Terms of Use</a>.
+          </p>
+
+          <h2 id="summary">1. Summary</h2>
+          <ul>
+            <li>StaleGuard is a <strong>100% native Atlassian Forge app</strong> (Custom UI) that runs entirely inside Atlassian’s cloud.</li>
+            <li>It declares <strong>no external egress URLs</strong> and uses <strong>no external servers, databases, or third-party services</strong> operated by Wolff Labs or anyone else.</li>
+            <li>All StaleGuard data stays inside <strong>your Confluence site</strong> and <strong>Atlassian Forge hosted storage</strong> for your installation.</li>
+            <li>Wolff Labs <strong>does not receive, collect, store, or have access to</strong> your Confluence content or StaleGuard data.</li>
+            <li>StaleGuard uses <strong>no third-party analytics, tracking, advertising, or telemetry</strong>.</li>
+          </ul>
+
+          <h2 id="responsible">2. Who is responsible for your data</h2>
+          <p>
+            Your organization (the Atlassian customer that installs StaleGuard) controls the Confluence content and the
+            StaleGuard settings stored in its site. Atlassian hosts and processes that data as part of Atlassian Cloud
+            and the Forge platform. Wolff Labs does not act as a recipient or processor of that data because it is never
+            transmitted to Wolff Labs.
+          </p>
+
+          <h2 id="accesses">3. Data StaleGuard accesses</h2>
+          <p>
+            StaleGuard reads Confluence data <strong>on behalf of the signed-in user</strong> (<code>asUser()</code>),
+            so Confluence’s own permission checks apply. A user only sees spaces and pages they can already view in Confluence.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Space names and IDs</td>
+                  <td>List spaces, apply per-space staleness thresholds, and scope scans</td>
+                </tr>
+                <tr>
+                  <td>Page metadata (title, space, last-updated date, version history, labels, owner/author account IDs)</td>
+                  <td>Identify stale pages, detect trivial edits, filter by space, owner, or label</td>
+                </tr>
+                <tr>
+                  <td>Page content (body text of recent versions)</td>
+                  <td>Compare versions to detect trivial or whitespace-only edits, and run the on-demand AI Check using local heuristics inside the Forge function</td>
+                </tr>
+                <tr>
+                  <td>User display names</td>
+                  <td>Show owners and authors in the dashboard, Owners &amp; Audit tab, and CSV export</td>
+                </tr>
+                <tr>
+                  <td>Actions taken in StaleGuard (nudges, snoozes, settings changes, scheduled runs)</td>
+                  <td>Maintain the audit log and enforce nudge, snooze, cooldown, and weekly-cap policies</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="stores">4. Data StaleGuard stores</h2>
+          <p>
+            StaleGuard stores only what it needs to operate, in <strong>Atlassian Forge hosted storage</strong>
+            (the Forge Key-Value Store) for your installation:
+          </p>
+          <ul>
+            <li>Staleness settings: global threshold and per-space overrides</li>
+            <li>Nudge and snooze policy: maximum snoozes per page, maximum snooze duration, excluded users, and comment-nudge preference</li>
+            <li>Per-page state: snooze status and nudge history (used for cooldowns and weekly caps)</li>
+            <li>Scheduled Auto-Nudge settings and last-run information</li>
+            <li>Cached trivial-edit inspection results</li>
+            <li>The StaleGuard audit log</li>
+          </ul>
+          <p>
+            When a nudge is sent as a Confluence footer comment, that comment is stored in Confluence like any other
+            comment and follows your Confluence retention settings.
+          </p>
+          <p>StaleGuard does <strong>not</strong> store copies of your page content outside Confluence.</p>
+
+          <h2 id="sharing">5. Data sharing and transfers</h2>
+          <ul>
+            <li><strong>No external egress.</strong> StaleGuard’s Forge manifest declares no external URLs, so the app does not send data to Wolff Labs or any third party.</li>
+            <li><strong>No sale or sharing.</strong> Wolff Labs does not sell, rent, or share personal data, and never receives it.</li>
+            <li>
+              <strong>AI Check.</strong> The AI Check runs local heuristic analysis inside the Forge function. StaleGuard
+              includes a pluggable hook for Atlassian’s Forge LLM capability (<code>@forge/llm</code>). If that hook is
+              enabled in a future release, any processing would take place within Atlassian’s platform, and this policy
+              will be updated before such a change ships.
+            </li>
+            <li>
+              <strong>CSV export.</strong> Exports are generated in your browser and downloaded by the user who requests
+              them. What happens to an exported file afterwards is controlled by your organization.
+            </li>
+          </ul>
+
+          <h2 id="residency">6. Data location and residency</h2>
+          <p>
+            StaleGuard stores its data only in Atlassian Forge hosted storage, which supports Atlassian data residency.
+            If your Confluence site is pinned to a supported location, Forge hosted storage for StaleGuard is located
+            there too, and it moves with your site if an admin migrates it. See
+            <a href="security.html">Security &amp; Data Residency</a>.
+          </p>
+
+          <h2 id="retention">7. Data retention and deletion</h2>
+          <ul>
+            <li>StaleGuard data remains in your site’s Forge hosted storage while the app is installed.</li>
+            <li>
+              When StaleGuard is uninstalled, Atlassian manages the data under its Forge hosted storage lifecycle: the
+              data is soft-deleted and then deleted after Atlassian’s retention period. Atlassian’s current documentation
+              describes a storage retention period of 28 days after uninstallation. Wolff Labs cannot access or restore this data.
+            </li>
+            <li>Footer comments posted by nudges remain in Confluence until your organization deletes them.</li>
+          </ul>
+
+          <h2 id="security">8. Security</h2>
+          <p>
+            StaleGuard relies on Atlassian Cloud and Forge security controls, including Atlassian’s encryption, access
+            controls, and platform certifications. Access to Confluence content is governed by Confluence permissions.
+            See <a href="security.html">Security &amp; Data Residency</a> for details.
+          </p>
+
+          <h2 id="rights">9. Your privacy rights</h2>
+          <p>
+            Depending on where you live, laws such as the EU/UK General Data Protection Regulation (GDPR) and the
+            California Consumer Privacy Act (CCPA/CPRA) may give you rights to access, correct, delete, restrict, or
+            export personal data.
+          </p>
+          <p>
+            Because Wolff Labs does not hold StaleGuard or Confluence data, requests about data in your Confluence site
+            should be directed to your organization’s Confluence administrators, who can manage Confluence content and
+            uninstall the app. If you contact Wolff Labs with a privacy request, we will help route it appropriately and
+            respond as required by applicable law.
+          </p>
+
+          <h2 id="children">10. Children’s privacy</h2>
+          <p>StaleGuard is a business productivity app and is not directed to children.</p>
+
+          <h2 id="changes">11. Changes to this policy</h2>
+          <p>
+            We may update this policy when StaleGuard’s features or data handling change. The “Last updated” date above
+            will reflect the latest revision. Material changes will be noted in the app’s Marketplace release notes.
+          </p>
+
+          <h2 id="contact">12. Contact</h2>
+          <p>
+            Questions about this policy can be sent through the Wolff Labs support portal:
+            <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a> or by email at <a href="mailto:support@wolfflabs.atlassian.net">support@wolfflabs.atlassian.net</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>StaleGuard · Wolff Labs · Atlassian and Confluence are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="getting-started.html">Getting started</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

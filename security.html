@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security &amp; Data Residency · StaleGuard</title>
+    <meta
+      name="description"
+      content="Security and data residency information for StaleGuard, a native Atlassian Forge Confluence app by Wolff Labs."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="36" height="36" alt="" />
+          <span>
+            StaleGuard
+            <small>by Wolff Labs</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="getting-started.html">Getting started</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html" aria-current="page">Security</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="page-inner">
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#scopes">Permissions</a></li>
+            <li><a href="#data">Data handled</a></li>
+            <li><a href="#ai">AI Check</a></li>
+            <li><a href="#residency">Data residency</a></li>
+            <li><a href="#retention">Retention</a></li>
+            <li><a href="#audit">Auditability</a></li>
+            <li><a href="#platform">Platform security</a></li>
+            <li><a href="#contact">Reporting</a></li>
+          </ol>
+        </nav>
+
+        <article class="prose">
+          <h1>StaleGuard Security &amp; Data Residency</h1>
+          <div class="meta">
+            <span><strong>Vendor:</strong> Gary Wolff, doing business as Wolff Labs</span>
+            <span><strong>Product:</strong> StaleGuard – AI-Ready Docs &amp; Stale Page Cleanup for Confluence</span>
+            <span><strong>Last updated:</strong> December 25, 2026</span>
+          </div>
+          <p>
+            This document helps Confluence administrators and security reviewers evaluate StaleGuard. It describes where
+            the app runs, what it can access, where data is stored, and how activity can be audited.
+          </p>
+
+          <h2 id="architecture">1. Architecture at a glance</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>StaleGuard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Platform</td>
+                  <td>Atlassian Forge (native Confluence global page, Custom UI)</td>
+                </tr>
+                <tr>
+                  <td>Hosting</td>
+                  <td>Entirely within Atlassian Cloud / Forge</td>
+                </tr>
+                <tr>
+                  <td>External egress URLs</td>
+                  <td><strong>None declared</strong> in the app manifest</td>
+                </tr>
+                <tr>
+                  <td>External servers or databases operated by Wolff Labs</td>
+                  <td><strong>None</strong></td>
+                </tr>
+                <tr>
+                  <td>Third-party services, analytics, or trackers</td>
+                  <td><strong>None</strong></td>
+                </tr>
+                <tr>
+                  <td>Data storage</td>
+                  <td>Confluence (page content and nudge comments) and Atlassian Forge hosted storage (settings, state, audit log)</td>
+                </tr>
+                <tr>
+                  <td>Runs on Atlassian</td>
+                  <td><strong>Eligible</strong> (no external egress; data stored in Forge hosted storage)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Because StaleGuard has no backend outside Atlassian, there is no Wolff Labs infrastructure that could
+            receive, store, or leak customer data.
+          </p>
+
+          <h2 id="scopes">2. Permissions (scopes)</h2>
+          <p>StaleGuard requests the minimum Confluence and Forge scopes needed for its features.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scope</th>
+                  <th>Why StaleGuard needs it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>storage:app</code></td>
+                  <td>Store thresholds, nudge and snooze policy, per-page state, scheduled auto-nudge settings, and the audit log in Forge hosted storage</td>
+                </tr>
+                <tr>
+                  <td><code>read:space:confluence</code></td>
+                  <td>List the spaces the current user can view</td>
+                </tr>
+                <tr>
+                  <td><code>read:page:confluence</code></td>
+                  <td>Read pages, labels, page bodies, and version history to calculate staleness and detect trivial edits</td>
+                </tr>
+                <tr>
+                  <td><code>read:user:confluence</code></td>
+                  <td>Resolve owner and author account IDs to display names</td>
+                </tr>
+                <tr>
+                  <td><code>search:confluence</code></td>
+                  <td>Use CQL search so <strong>My Pages</strong> and single-space scans find the right pages on large sites</td>
+                </tr>
+                <tr>
+                  <td><code>write:comment:confluence</code></td>
+                  <td>Post an optional, polite footer comment when a nudge is sent and comment nudges are enabled</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Milestone 3 (Bulk &amp; Scheduled Nudging) adds a Forge scheduled trigger but <strong>no new scopes</strong>.</p>
+
+          <h3>User-context access</h3>
+          <p>
+            Dashboard scans run <strong>as the signed-in user</strong> (<code>asUser()</code>). Confluence permission
+            checks still apply, so users only see spaces and pages they can already view. StaleGuard does not grant
+            anyone access to content they could not otherwise open.
+          </p>
+
+          <h3>Scheduled Auto-Nudge</h3>
+          <p>
+            When an admin enables Scheduled Auto-Nudge, the scheduled run executes as the app so it can operate without
+            a user being signed in. It is <strong>off by default</strong>, respects the admin’s space scope (personal
+            spaces excluded by default), excluded users, snoozes, cooldowns, and weekly caps, and records each run in
+            the audit log.
+          </p>
+
+          <h2 id="data">3. Data handled</h2>
+          <p>
+            StaleGuard reads page metadata (title, space, labels, last-updated date, versions, owner/author) and page
+            bodies of recent versions to detect trivial edits and run the AI Check. It stores:
+          </p>
+          <ul>
+            <li>Global and per-space staleness thresholds</li>
+            <li>Nudge/snooze policy (maximum snoozes per page, maximum snooze duration, excluded users, comment preference)</li>
+            <li>Per-page snooze and nudge history</li>
+            <li>Scheduled Auto-Nudge configuration and last-run details</li>
+            <li>Cached trivial-edit results</li>
+            <li>Audit log entries</li>
+          </ul>
+          <p>
+            StaleGuard does not store copies of page content outside Confluence, and it does not collect passwords,
+            payment details, or credentials.
+          </p>
+
+          <h2 id="ai">4. AI Check</h2>
+          <p>
+            The AI Check analyzes page content with <strong>local heuristics inside the Forge function</strong>. No
+            content is sent to an external AI provider. StaleGuard includes a pluggable provider hook for Atlassian’s
+            Forge LLM capability (<code>@forge/llm</code>), designed so that any future LLM analysis stays within
+            Atlassian’s platform. If that changes, this document and the Privacy Policy will be updated before release.
+          </p>
+
+          <h2 id="residency">5. Data residency</h2>
+          <p>
+            StaleGuard stores its app data exclusively in <strong>Atlassian Forge hosted storage</strong> (the Forge
+            Key-Value Store), which Atlassian has enabled for data residency:
+          </p>
+          <ul>
+            <li>If an admin installs StaleGuard on a Confluence site pinned to a supported location, StaleGuard’s stored data is located there too.</li>
+            <li>If an admin migrates a pinned Confluence site to another location, StaleGuard’s stored data migrates with it.</li>
+            <li>Because StaleGuard declares no external egress and uses no remote backend, its in-scope end-user data stays within Forge hosted storage.</li>
+          </ul>
+          <p>Page content and nudge comments remain in Confluence and follow Confluence data residency.</p>
+          <p>
+            Reference:
+            <a href="https://developer.atlassian.com/platform/forge/data-residency/">Forge data residency</a>
+          </p>
+
+          <h2 id="retention">6. Retention and deletion</h2>
+          <ul>
+            <li>Data is kept in the site’s Forge hosted storage while StaleGuard is installed.</li>
+            <li>On uninstall, Atlassian soft-deletes the app’s Forge hosted storage and deletes it after Atlassian’s retention period (currently documented as 28 days after uninstallation). Wolff Labs has no access to this data.</li>
+            <li>Nudge footer comments remain in Confluence until the customer deletes them.</li>
+          </ul>
+          <p>
+            Reference:
+            <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Data lifecycle for Forge-hosted storage</a>
+          </p>
+
+          <h2 id="audit">7. Auditability and admin control</h2>
+          <ul>
+            <li><strong>Owners &amp; Audit</strong> tab: shows owner-level summaries (active pages, stale %, nudges sent, active snoozes) and a chronological audit log of StaleGuard actions, including bulk and scheduled nudge runs.</li>
+            <li><strong>CSV export</strong>: export the current dashboard view for offline review or reporting.</li>
+            <li><strong>Guardrails</strong>: site-wide nudge policy (maximum snoozes, snooze duration, excluded users), per-page cooldown, maximum nudges per owner per week, personal-space exclusion, and a <strong>Dry Run</strong> preview that shows what Scheduled Auto-Nudge would do without posting comments.</li>
+            <li><strong>Confirmation before bulk actions</strong>: Bulk Nudge shows a confirmation modal with the pages, owners, and skipped pages before any comment is posted.</li>
+          </ul>
+
+          <h2 id="platform">8. Platform security</h2>
+          <p>
+            StaleGuard inherits the security controls of Atlassian Cloud and Forge, including Atlassian’s infrastructure
+            security, encryption, and tenant isolation. See the
+            <a href="https://www.atlassian.com/trust">Atlassian Trust Center</a>
+            for Atlassian’s certifications and compliance reports.
+          </p>
+
+          <h2 id="contact">9. Vulnerability reporting and support</h2>
+          <p>
+            To report a security concern or ask a security question, contact Wolff Labs through the support portal:
+            <a href="https://wolfflabs.atlassian.net/helpcenter/DEV">https://wolfflabs.atlassian.net/helpcenter/DEV</a> or by email at <a href="mailto:support@wolfflabs.atlassian.net">support@wolfflabs.atlassian.net</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>StaleGuard · Wolff Labs · Atlassian and Confluence are trademarks of Atlassian Pty Ltd.</p>
+        <nav aria-label="Footer">
+          <a href="getting-started.html">Getting started</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="eula.html">EULA</a>
+          <a href="security.html">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
